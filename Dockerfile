@@ -1,6 +1,11 @@
 FROM node:lts-alpine
+
 WORKDIR /usr/src/app
+
+COPY package.json package-lock.json ./
+
+RUN npm ci
+
 COPY . .
-RUN npm install 
-CMD ["node","src/server.js"]
-EXPOSE 3000
+
+CMD ["sh", "-c", "npm run db:deploy && npm run dev"]
